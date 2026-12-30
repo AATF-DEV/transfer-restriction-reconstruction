@@ -1,0 +1,93 @@
+{
+  "description": "Separated expected values for ext_omnibus",
+  "cases": [
+    {
+      "case_id": "SEC-07A",
+      "expected": {
+        "wallet_capacity_C": 380,
+        "at_V": {
+          "unallocated_restricted_qty": 120,
+          "status": "UNALLOCATED",
+          "mapping_escalation_required": true,
+          "customer_bounds": {
+            "CUST_A": [
+              80,
+              200
+            ],
+            "CUST_B": [
+              60,
+              180
+            ],
+            "CUST_C": [
+              0,
+              120
+            ]
+          }
+        },
+        "at_W": {
+          "unallocated_restricted_qty": 0,
+          "status": "RESOLVED",
+          "mapping_escalation_required": false,
+          "customer_bounds": {
+            "CUST_A": [
+              200,
+              200
+            ],
+            "CUST_B": [
+              180,
+              180
+            ],
+            "CUST_C": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "SEC-07B",
+      "expected": {
+        "wallet_capacity_C": 0,
+        "at_V": {
+          "unallocated_restricted_qty": 500,
+          "status": "WALLET_BLOCKED_UNATTRIBUTED",
+          "mapping_escalation_required": true,
+          "customer_bounds": {
+            "CUST_A": [
+              0,
+              0
+            ],
+            "CUST_B": [
+              0,
+              0
+            ],
+            "CUST_C": [
+              0,
+              0
+            ]
+          }
+        },
+        "at_W": {
+          "unallocated_restricted_qty": 500,
+          "status": "WALLET_BLOCKED_UNATTRIBUTED",
+          "mapping_escalation_required": true,
+          "customer_bounds": {
+            "CUST_A": [
+              0,
+              0
+            ],
+            "CUST_B": [
+              0,
+              0
+            ],
+            "CUST_C": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

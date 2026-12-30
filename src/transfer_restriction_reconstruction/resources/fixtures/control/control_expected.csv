@@ -1,0 +1,2 @@
+case_id,complete_through_C_at_V,complete_through_C_at_W,true_C,true_V,balance_only_V,current_capacity_V,replay_C_at_V,replay_C_at_W
+CTRL-00,yes,yes,100,100,100,100,100,100

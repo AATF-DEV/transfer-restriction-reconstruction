@@ -1,0 +1,25 @@
+{
+  "description": "Separated expected values for ext_finality",
+  "cases": [
+    {
+      "case_id": "SEC-08A",
+      "expected": {
+        "unfinalized_snapshot_C": 0,
+        "true_C": 100,
+        "replay_C_at_V": 100,
+        "replay_C_at_W": 100,
+        "amended_at_W": false
+      }
+    },
+    {
+      "case_id": "SEC-08B",
+      "expected": {
+        "unfinalized_snapshot_C": 0,
+        "true_C": 0,
+        "replay_C_at_V": "UNKNOWN",
+        "replay_C_at_W": 0,
+        "amended_at_W": true
+      }
+    }
+  ]
+}

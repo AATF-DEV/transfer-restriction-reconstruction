@@ -1,0 +1,67 @@
+name: Python verification
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  python-matrix:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run core stdlib reproduction and required tests (zero third-party deps)
+        run: python3 reproduce.py --out-dir /tmp/trr_core_${{ matrix.python-version }}
+      - name: Run core unified verification (partial scope; stdlib schema subset disclosed)
+        run: python3 verify_all.py --mode core --out-dir /tmp/trr_verify_${{ matrix.python-version }}
+      - name: Negative CLI checks (R < C and duplicate JSON key must exit non-zero)
+        run: |
+          if python3 explain.py --case SEC-01A --close 10 --as-of 5 --format json; then
+            echo "ERROR: expected non-zero exit for as_of < close_at" >&2
+            exit 1
+          fi
+          printf '{"schema_version":"1.0","position_id":"P","asset_id":"A","custody_ref":"W","initial_balance":1,"initial_balance":2,"events":[],"coverage":[]}\n' > /tmp/dup_ci.json
+          if python3 explain.py --input /tmp/dup_ci.json --close 0 --as-of 10 --format json; then
+            echo "ERROR: expected non-zero exit for duplicate JSON key" >&2
+            exit 1
+          fi
+      - name: Install project development dependencies and verify packaging
+        run: |
+          python3 -m pip install ".[dev]"
+          python3 -m pip check
+          python3 verify_all.py --mode full --out-dir /tmp/trr_full_${{ matrix.python-version }}
+
+  # Disabled in public/remote CI because the pinned offline Solidity upstream snapshots
+  # are not bundled in this repository. Execute locally via:
+  #   python3 verify_all.py --release-candidate --p1-dir <P1_PATH> --p2-dir <P2_PATH> --out-dir <FRESH_DIR>
+  evm-crosscheck-pinned:
+    runs-on: ubuntu-24.04
+    if: ${{ false }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Foundry toolchain
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - name: Run offline EVM cross-check against local pinned snapshots
+        run: |
+          python3 reproduce.py --out-dir /tmp/trr_evm_base --no-tests
+          python3 evm_crosscheck/run_evm_crosscheck.py \
+            --p1-dir "$P1_SNAPSHOT_DIR" \
+            --p2-dir "$P2_SNAPSHOT_DIR" \
+            --actual-csv /tmp/trr_evm_base/business/actual.csv \
+            --control-csv /tmp/trr_evm_base/business/control_actual.csv \
+            --out-dir /tmp/trr_evm_out

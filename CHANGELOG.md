@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0
+
+Initial release of `transfer-restriction-reconstruction`, an offline, standard-library Python tool for bitemporal reconstruction and evidence explanation of ordinary outbound transfer capacity under synthetic restriction histories.
+
+### Highlights
+- **Bitemporal reconstruction & causal isolation**: Two-step visibility filtering (`observed_tick <= R`, then `effective_tick <= C`) with explicit pre-committed finality and ordering policies (`finality_policy`, `ordering_mode`), canonical `(block_number, transaction_index, log_index)` event replay, and strict prefix invariance across all API and CLI entrypoints.
+- **Shared-wallet (omnibus) bounds & joint feasibility**: Non-double-counting quantity and allocation invariants (`0 <= U <= A <= B`, unconditional `A + C == B` when both are known, `L + U <= B`), disjoint attributed-plus-unallocated hold bounds, and non-additive per-customer feasible capacity intervals `[L, H]`.
+- **Finality, reorganization & conflict lifecycle tracking**: Independent partitioning of history coverage (`scope: "history"`), ledger finality (`scope: "finality"`), and customer attribution; typed conflicts (`HISTORY_COVERAGE_CONFLICT`, `FINALITY_COVERAGE_CONFLICT`, `EVENT_FINALITY_CONFLICT`, `SNAPSHOT_CONFLICT`, `ATTRIBUTION_CONFLICT`) tracking all six lifecycle states (`detected`, `persistent`, `resolved`, `out_of_scope`, `prior_evidence_missing`, `comparison_scope_limited`) with non-suppressed multi-evidence deltas and retained reverted pre-close events.
+- **Linked exception records & append-only amendments**: Seven-section `linked_exception_record` schema (`v2.0`), deterministic 6-dimensional `RecordScope` default record IDs (`EX-<stem>-<12hex>-R<tick>`), historical provenance timestamp checks, strict JSON parsing (rejecting duplicate keys and non-finite numbers), persistent non-unlinking POSIX advisory locks (`fcntl.flock`), atomic JSONL appends, and backward-compatible idempotent export.
+- **Schemas, verification & offline EVM cross-check**: Draft 2020-12 JSON Schemas (`position_input` v1.0, `reconstruction_report` v1.0, `linked_exception_record` v2.0), a 14-stage verifier (`verify_all.py`) with a static `tests/required_tests.json` inventory (41 modules, 150 tests) and deterministic randomized fuzzing (`1,000` histories, seed `20261229`), and an offline disposable-copy Foundry EVM cross-check suite (`evm_crosscheck/`) against pinned unmodified snapshots of `stablecoin-compliance-controls` (`v2.0.0`) and `racing-the-exploit` (`v1.0`).
+- **Licensing & packaging**: MIT License bundled with source, sdist, and wheel; zero required runtime dependencies; optional `[schema]` and `[dev]` extras.

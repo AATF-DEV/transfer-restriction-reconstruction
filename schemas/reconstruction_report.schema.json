@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/transfer-restriction-reconstruction/reconstruction_report.schema.json",
+  "title": "Position Reconstruction Report (Schema v1.0)",
+  "description": "Machine-readable output of explain.py --format json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "position_id",
+    "asset_id",
+    "custody_ref",
+    "wallet_address",
+    "network",
+    "timezone",
+    "close_label",
+    "close_at",
+    "reviewed_at",
+    "initial_balance",
+    "status",
+    "closing_transfer_capacity",
+    "current_transfer_capacity",
+    "current_snapshot",
+    "confirmed_restricted_quantity",
+    "quantity_under_review",
+    "capacity_bounds",
+    "coverage_complete",
+    "coverage_status",
+    "coverage_observed_tick",
+    "finality_status",
+    "finality_coverage_complete",
+    "reason_codes",
+    "evidence_needed",
+    "escalation_required",
+    "scope",
+    "included_events",
+    "excluded_events",
+    "same_tick_ties",
+    "omnibus",
+    "amendment",
+    "provenance",
+    "scope_disclaimer"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "position_id": { "type": "string", "minLength": 1 },
+    "asset_id": { "type": "string", "minLength": 1 },
+    "custody_ref": { "type": "string", "minLength": 1 },
+    "wallet_address": { "type": "string", "minLength": 1 },
+    "network": { "type": "string", "minLength": 1 },
+    "timezone": { "type": "string", "minLength": 1 },
+    "close_label": { "type": "string", "minLength": 1 },
+    "close_at": { "type": "integer" },
+    "reviewed_at": { "type": "integer" },
+    "initial_balance": { "type": "integer", "minimum": 0 },
+    "status": { "type": "string", "enum": ["RESOLVED", "UNKNOWN", "AMENDED"] },
+    "closing_transfer_capacity": { "type": ["integer", "null"], "minimum": 0 },
+    "current_transfer_capacity": { "type": ["integer", "null"], "minimum": 0 },
+    "current_snapshot": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["at_tick", "observed_tick", "balance", "transfer_capacity", "source", "scope"],
+      "properties": {
+        "at_tick": { "type": "integer" },
+        "observed_tick": { "type": "integer" },
+        "balance": { "type": ["integer", "null"], "minimum": 0 },
+        "transfer_capacity": { "type": ["integer", "null"], "minimum": 0 },
+        "source": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 }
+      }
+    },
+    "confirmed_restricted_quantity": { "type": ["integer", "null"], "minimum": 0 },
+    "quantity_under_review": { "type": "integer", "minimum": 0 },
+    "capacity_bounds": {
+      "type": ["array", "null"],
+      "items": { "type": "integer", "minimum": 0 },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "coverage_complete": { "type": "boolean" },
+    "coverage_status": { "type": "string", "enum": ["complete", "incomplete", "missing", "conflicting"] },
+    "coverage_observed_tick": { "type": ["integer", "null"] },
+    "finality_status": {
+      "type": "string",
+      "enum": ["finalized", "pending", "reverted", "conflicting", "missing_confirmation_time", "unknown"]
+    },
+    "finality_coverage_complete": { "type": ["boolean", "null"] },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "MISSING_HISTORY",
+          "PENDING_FINALITY",
+          "UNRESOLVED_ALLOCATION",
+          "CONFLICTING_EVIDENCE",
+          "AMBIGUOUS_EVENT_ORDER",
+          "MISSING_CONFIRMATION_TIME"
+        ]
+      }
+    },
+    "evidence_needed": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "escalation_required": { "type": "boolean" },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "unrestricted",
+        "wallet_block",
+        "amount_hold",
+        "overlapping",
+        "temp_freeze_eligible",
+        "omnibus_partial_hold",
+        "omnibus_wallet_block",
+        "pending_finality",
+        "reorg_reverted",
+        "unknown"
+      ]
+    },
+    "included_events": { "type": "array", "items": { "type": "object" } },
+    "excluded_events": { "type": "array", "items": { "type": "object" } },
+    "same_tick_ties": { "type": "array", "items": { "type": "object" } },
+    "omnibus": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "wallet_balance",
+        "wallet_capacity_C",
+        "wallet_restricted_total",
+        "unallocated_restricted_qty",
+        "attributed_customers",
+        "customer_bounds",
+        "upper_bounds_additive",
+        "omnibus_status",
+        "mapping_escalation_required"
+      ],
+      "properties": {
+        "wallet_balance": { "type": "integer", "minimum": 0 },
+        "wallet_capacity_C": { "type": ["integer", "null"], "minimum": 0 },
+        "wallet_restricted_total": { "type": ["integer", "null"], "minimum": 0 },
+        "unallocated_restricted_qty": { "type": ["integer", "null"], "minimum": 0 },
+        "attributed_customers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "customer_bounds": {
+          "type": ["object", "null"],
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "upper_bounds_additive": { "type": "boolean", "const": false },
+        "omnibus_status": {
+          "type": "string",
+          "enum": ["RESOLVED", "UNALLOCATED", "WALLET_BLOCKED_UNATTRIBUTED", "WALLET_BLOCKED_ATTRIBUTED", "UNKNOWN"]
+        },
+        "mapping_escalation_required": { "type": "boolean" }
+      }
+    },
+    "amendment": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "prior_record_id",
+        "prior_review_tick",
+        "prior_determination",
+        "prior_status",
+        "amendment_reason",
+        "evidence_delta"
+      ],
+      "properties": {
+        "prior_record_id": { "type": "string", "minLength": 1 },
+        "prior_review_tick": { "type": "integer" },
+        "prior_determination": { "type": ["integer", "string"] },
+        "prior_status": { "type": "string", "minLength": 1 },
+        "amendment_reason": { "type": "string", "minLength": 1 },
+        "evidence_delta": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "prior_verification_scope": {
+          "type": "string",
+          "enum": [
+            "single_prior_record_only_ancestors_not_verified",
+            "full_history_chain_verified"
+          ]
+        },
+        "evidence_changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["change_type"],
+            "properties": {
+              "change_type": { "type": "string", "minLength": 1 },
+              "evidence_scope": { "type": ["string", "null"] },
+              "subject_id": { "type": ["string", "null"] },
+              "event_id": { "type": ["integer", "null"] },
+              "restriction_id": { "type": ["string", "null"] },
+              "previous_status": { "type": ["string", "null"] },
+              "current_status": { "type": ["string", "null"] },
+              "previous_value": {},
+              "current_value": {},
+              "evidence_observed_tick": { "type": ["integer", "null"] },
+              "evidence_source": { "type": ["string", "null"] },
+              "detail": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "finality_coverage_status": {
+      "type": "string",
+      "enum": ["complete", "incomplete", "missing", "conflicting", "not_declared"]
+    },
+    "finality_observed_tick": { "type": ["integer", "null"] },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["conflict_type", "scope"],
+        "properties": {
+          "conflict_type": { "type": "string", "minLength": 1 },
+          "scope": { "type": "string", "minLength": 1 },
+          "subject_id": { "type": ["string", "null"] },
+          "event_id": { "type": ["integer", "null"] },
+          "restriction_id": { "type": ["string", "null"] },
+          "observed_tick": { "type": ["integer", "null"] },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "unresolved_historical_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["conflict_type", "scope"],
+        "properties": {
+          "conflict_type": { "type": "string", "minLength": 1 },
+          "scope": { "type": "string", "minLength": 1 },
+          "subject_id": { "type": ["string", "null"] },
+          "event_id": { "type": ["integer", "null"] },
+          "restriction_id": { "type": ["string", "null"] },
+          "observed_tick": { "type": ["integer", "null"] },
+          "detail": { "type": "string" },
+          "origin_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "event_type": { "type": "string", "enum": ["hold_on", "block_out", "release", "eligible"] },
+              "effective_tick": { "type": "integer" },
+              "observed_tick": { "type": "integer" },
+              "finality_status": { "type": "string", "minLength": 1 },
+              "finality_timestamp_observed": { "type": ["integer", "null"] },
+              "finality_coverage_status": {
+                "type": ["string", "null"],
+                "enum": ["complete", "incomplete", "missing", "conflicting", "not_declared", null]
+              },
+              "finality_observed_tick": { "type": ["integer", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "source_label", "verification_method"],
+      "properties": {
+        "source_type": { "type": "string", "minLength": 1 },
+        "source_label": { "type": "string", "minLength": 1 },
+        "verification_method": { "type": "string", "minLength": 1 },
+        "finality_policy": { "type": "string", "enum": ["event_driven", "require_assertion"] }
+      }
+    },
+    "scope_disclaimer": { "type": "string", "minLength": 1 }
+  }
+}

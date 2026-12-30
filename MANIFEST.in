@@ -1,0 +1,9 @@
+include LICENSE LICENSE-STATUS.md CHANGELOG.md CONTRIBUTING.md SECURITY.md CITATION.cff
+include explain.py reproduce.py verify_all.py
+recursive-include docs *.md
+recursive-include examples *.json *.csv
+recursive-include fixtures *.csv *.json
+recursive-include schemas *.json
+recursive-include tests *.py *.json
+recursive-include evm_crosscheck *.py *.json *.md *.sol
+global-exclude *.py[cod]

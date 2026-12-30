@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transfer-restriction-reconstruction"
+version = "0.1.0"
+description = "Offline bitemporal reconstruction and evidence explanation for synthetic ordinary transfer capacity."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Meng Wang", email = "MengWang_Finance@outlook.com" }
+]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["bitemporal", "evidence", "reconstruction", "transfer-restrictions"]
+dependencies = []
+
+[project.optional-dependencies]
+schema = [
+  "jsonschema>=4.20,<5.0",
+]
+dev = [
+  "setuptools>=77.0.3",
+  "jsonschema>=4.20,<5.0",
+  "build>=1.0",
+  "wheel>=0.40",
+  "pytest>=8.0",
+  "pyyaml>=6.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+trr-explain = "transfer_restriction_reconstruction.cli:explain_main"
+trr-reproduce = "transfer_restriction_reconstruction.cli:reproduce_main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+transfer_restriction_reconstruction = [
+  "resources/schemas/*.json",
+  "resources/examples/*",
+  "resources/fixtures/*/*",
+]

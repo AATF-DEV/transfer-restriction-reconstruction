@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "position_id": "DEMO-100",
+  "asset_id": "SYNTH",
+  "custody_ref": "WALLET-X",
+  "initial_balance": 100,
+  "events": [
+    {"event_id": 1, "restriction_id": "R-DEMO", "event_type": "block_out", "effective_tick": -15, "observed_tick": 130, "amount": null}
+  ],
+  "coverage": [
+    {"through_tick": 0, "observed_tick": 100, "complete": false},
+    {"through_tick": 0, "observed_tick": 150, "complete": true}
+  ],
+  "snapshots": [
+    {"at_tick": 100, "observed_tick": 100, "balance": 100, "transfer_capacity": 0, "source": "independent-synthetic-reading"}
+  ]
+}

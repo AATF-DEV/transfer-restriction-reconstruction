@@ -1,0 +1,2 @@
+case_id,through_tick,observed_tick,complete,scope,source,assertion_id
+CUSTOM-CSV-1,0,10,true,history,custom-coverage.csv,COV-CUSTOM-CSV-1

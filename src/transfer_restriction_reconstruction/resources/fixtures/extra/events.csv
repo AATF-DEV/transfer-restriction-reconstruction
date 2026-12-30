@@ -1,0 +1,3 @@
+case_id,event_id,effective_tick,observed_tick,event_type,restriction_id,amount
+CHECK-PRE,1,-15,130,block_out,W1,
+CHECK-POST,1,15,130,block_out,W1,

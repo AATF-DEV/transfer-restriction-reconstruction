@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/transfer-restriction-reconstruction/position_input.schema.json",
+  "title": "Position Reconstruction Input (Schema v1.0)",
+  "description": "External JSON contract for point-in-time historical ordinary transfer capacity queries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "position_id",
+    "asset_id",
+    "custody_ref",
+    "initial_balance",
+    "events",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "position_id": { "type": "string", "minLength": 1 },
+    "asset_id": { "type": "string", "minLength": 1 },
+    "custody_ref": { "type": "string", "minLength": 1 },
+    "wallet_address": { "type": "string", "minLength": 1 },
+    "network": { "type": "string", "minLength": 1 },
+    "timezone": { "type": "string", "minLength": 1 },
+    "finality_policy": { "type": "string", "enum": ["event_driven", "require_assertion"] },
+    "initial_balance": { "type": "integer", "minimum": 0 },
+    "customer_balances": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event_id", "restriction_id", "event_type", "effective_tick", "observed_tick", "amount"],
+        "properties": {
+          "event_id": { "type": "integer" },
+          "restriction_id": { "type": "string", "minLength": 1 },
+          "event_type": { "type": "string", "enum": ["hold_on", "block_out", "release", "eligible"] },
+          "effective_tick": { "type": "integer" },
+          "observed_tick": { "type": "integer" },
+          "amount": { "type": ["integer", "null"], "minimum": 1 },
+          "block_number": { "type": "integer", "minimum": 0 },
+          "transaction_index": { "type": "integer", "minimum": 0 },
+          "log_index": { "type": "integer", "minimum": 0 },
+          "source": { "type": "string", "minLength": 1 },
+          "attributed_customer": { "type": ["string", "null"], "minLength": 1 },
+          "attribution_observed_tick": { "type": ["integer", "null"] },
+          "finality_outcome": { "type": "string", "enum": ["pending", "finalized", "reverted"] },
+          "finalized_tick": { "type": ["integer", "null"] },
+          "reorg_reverted_tick": { "type": ["integer", "null"] },
+          "finality_at_close": { "type": ["string", "null"], "enum": ["pending", "finalized", "reverted", null] },
+          "requires_explicit_finality_time": { "type": "boolean" },
+          "notice_tick": { "type": ["integer", "null"] }
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["through_tick", "observed_tick", "complete"],
+        "properties": {
+          "through_tick": { "type": "integer" },
+          "observed_tick": { "type": "integer" },
+          "complete": { "type": "boolean" },
+          "source": { "type": "string", "minLength": 1 },
+          "assertion_id": { "type": ["string", "null"], "minLength": 1 },
+          "scope": { "type": "string", "enum": ["history", "finality"] }
+        }
+      }
+    },
+    "finality_assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["through_tick", "observed_tick", "complete"],
+        "properties": {
+          "through_tick": { "type": "integer" },
+          "observed_tick": { "type": "integer" },
+          "complete": { "type": "boolean" },
+          "source": { "type": "string", "minLength": 1 },
+          "assertion_id": { "type": ["string", "null"], "minLength": 1 }
+        }
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at_tick", "observed_tick", "balance", "transfer_capacity", "source"],
+        "properties": {
+          "at_tick": { "type": "integer" },
+          "observed_tick": { "type": "integer" },
+          "balance": { "type": ["integer", "null"], "minimum": 0 },
+          "transfer_capacity": { "type": ["integer", "null"], "minimum": 0 },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "description": { "type": "string" }
+  }
+}

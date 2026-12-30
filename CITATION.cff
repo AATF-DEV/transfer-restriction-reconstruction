@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: "transfer-restriction-reconstruction"
+message: "If you use this software, please cite the version you used."
+license: MIT
+type: software
+version: 0.1.0
+authors:
+  - family-names: Wang
+    given-names: Meng
+    email: MengWang_Finance@outlook.com
+    orcid: "https://orcid.org/0009-0008-6248-7965"
+abstract: >-
+  Deterministic, standard-library Python tool for bitemporal reconstruction and
+  evidence explanation of synthetic ordinary outbound transfer capacity under
+  delayed observation, incomplete coverage, shared-wallet attribution bounds,
+  and ledger finality uncertainty.
+keywords:
+  - bitemporal-replay
+  - transfer-restrictions
+  - reproducibility
+  - synthetic-validation
+references:
+  - type: software
+    authors:
+      - family-names: Wang
+        given-names: Meng
+    title: "stablecoin-compliance-controls (upstream pinned snapshot v2.0.0)"
+    version: "v2.0.0"
+    commit: "7d625d9c0a146072c144ae3d702863f010a826ba"
+    doi: "10.5281/zenodo.25335255"
+    license: MIT
+  - type: software
+    authors:
+      - family-names: Wang
+        given-names: Meng
+    title: "racing-the-exploit (upstream pinned snapshot v1.0)"
+    version: "v1.0"
+    commit: "5a960b378b3b2135de652233758c0dc5fccc36bb"
+    doi: "10.5281/zenodo.25511484"
+    license: MIT

@@ -1,0 +1,59 @@
+{
+  "description": "Synthetic extended omnibus / shared-wallet cases (SEC-07A, SEC-07B) kept strictly separate from the 9 locked core histories.",
+  "cases": [
+    {
+      "case_id": "SEC-07A",
+      "description": "Shared wallet partial hold (120 units) unallocated at V=100, attributed to CUST_C at W=150 (obs=130).",
+      "network": "synthetic-evm",
+      "wallet_address": "W_OMNIBUS_01",
+      "asset_identifier": "SYNTH-NSCA-01",
+      "close_tick": 0,
+      "verify_tick": 100,
+      "amend_tick": 150,
+      "timezone": "UTC (abstract tick)",
+      "wallet_balance": 500,
+      "customer_balances": {
+        "CUST_A": 200,
+        "CUST_B": 180,
+        "CUST_C": 120
+      },
+      "restriction": {
+        "restriction_id": "OH1",
+        "type": "hold_on",
+        "amount": 120,
+        "effective_tick": -15,
+        "observed_tick": -10,
+        "attributed_customer_initial": null,
+        "attributed_customer_resolved": "CUST_C",
+        "attribution_observed_tick": 130
+      }
+    },
+    {
+      "case_id": "SEC-07B",
+      "description": "Shared wallet full outbound block at t=-15 (obs=-10) with unattributed cause; blocks all customers without double counting (500 restricted total).",
+      "network": "synthetic-evm",
+      "wallet_address": "W_OMNIBUS_01",
+      "asset_identifier": "SYNTH-NSCA-01",
+      "close_tick": 0,
+      "verify_tick": 100,
+      "amend_tick": 150,
+      "timezone": "UTC (abstract tick)",
+      "wallet_balance": 500,
+      "customer_balances": {
+        "CUST_A": 200,
+        "CUST_B": 180,
+        "CUST_C": 120
+      },
+      "restriction": {
+        "restriction_id": "OB1",
+        "type": "block_out",
+        "amount": null,
+        "effective_tick": -15,
+        "observed_tick": -10,
+        "attributed_customer_initial": null,
+        "attributed_customer_resolved": null,
+        "attribution_observed_tick": null
+      }
+    }
+  ]
+}

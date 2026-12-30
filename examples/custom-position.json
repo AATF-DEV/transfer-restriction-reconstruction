@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "position_id": "SYNTH-ALPHA-250",
+  "asset_id": "DEMO-TOKEN-Z",
+  "custody_ref": "CUSTODY-VAULT-7",
+  "wallet_address": "WALLET-DEMO-7",
+  "network": "synthetic-clock",
+  "timezone": "UTC (abstract tick)",
+  "initial_balance": 250,
+  "description": "Fictional custom position demonstrating bitemporal hold, late receipt, and post-close release.",
+  "events": [
+    {
+      "event_id": 10,
+      "restriction_id": "HOLD-A1",
+      "event_type": "hold_on",
+      "effective_tick": 2,
+      "observed_tick": 5,
+      "amount": 60,
+      "block_number": 100,
+      "transaction_index": 0,
+      "log_index": 0,
+      "source": "custody-log-synthetic"
+    },
+    {
+      "event_id": 11,
+      "restriction_id": "HOLD-A2",
+      "event_type": "hold_on",
+      "effective_tick": 8,
+      "observed_tick": 40,
+      "amount": 40,
+      "block_number": 104,
+      "transaction_index": 1,
+      "log_index": 0,
+      "source": "custody-log-synthetic"
+    },
+    {
+      "event_id": 12,
+      "restriction_id": "HOLD-A1",
+      "event_type": "release",
+      "effective_tick": 20,
+      "observed_tick": 22,
+      "amount": null,
+      "block_number": 120,
+      "transaction_index": 0,
+      "log_index": 0,
+      "source": "custody-log-synthetic"
+    }
+  ],
+  "coverage": [
+    {
+      "through_tick": 10,
+      "observed_tick": 30,
+      "complete": false,
+      "source": "synthetic-coverage"
+    },
+    {
+      "through_tick": 10,
+      "observed_tick": 50,
+      "complete": true,
+      "source": "synthetic-coverage"
+    }
+  ],
+  "snapshots": [
+    {
+      "at_tick": 30,
+      "observed_tick": 30,
+      "balance": 250,
+      "transfer_capacity": 250,
+      "source": "synthetic-snapshot-30"
+    }
+  ]
+}

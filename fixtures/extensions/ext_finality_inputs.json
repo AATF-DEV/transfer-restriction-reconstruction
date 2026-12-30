@@ -1,0 +1,53 @@
+{
+  "description": "Synthetic extended ledger-finality and consensus-reorg cases (SEC-08A, SEC-08B) kept strictly separate from the 9 locked core histories.",
+  "cases": [
+    {
+      "case_id": "SEC-08A",
+      "description": "Pre-close pending block_out R1 reverted by reorg before V; naive unfinalized close snapshot reads 0 (false positive) while finalized close truth is 100.",
+      "network": "synthetic-evm",
+      "wallet_address": "W_FINALITY_A",
+      "asset_identifier": "SYNTH-NSCA-01",
+      "close_tick": 0,
+      "verify_tick": 100,
+      "amend_tick": 150,
+      "timezone": "UTC (abstract tick)",
+      "initial_balance": 100,
+      "event": {
+        "restriction_id": "R1",
+        "event_type": "block_out",
+        "effective_tick": -8,
+        "observed_tick": -6,
+        "finality_at_C": "pending",
+        "outcome": "reverted",
+        "reorg_reverted_tick": 25,
+        "finalized_tick": null
+      },
+      "finalized_through_C_at_V": "yes",
+      "finalized_through_C_at_W": "yes"
+    },
+    {
+      "case_id": "SEC-08B",
+      "description": "Pre-close pending block_out R2 not finalized until tick 120 (after V=100, before W=150); fail-closed UNKNOWN at V, linked amendment to 0 at W.",
+      "network": "synthetic-evm",
+      "wallet_address": "W_FINALITY_B",
+      "asset_identifier": "SYNTH-NSCA-01",
+      "close_tick": 0,
+      "verify_tick": 100,
+      "amend_tick": 150,
+      "timezone": "UTC (abstract tick)",
+      "initial_balance": 100,
+      "event": {
+        "restriction_id": "R2",
+        "event_type": "block_out",
+        "effective_tick": -8,
+        "observed_tick": -6,
+        "finality_at_C": "pending",
+        "outcome": "finalized",
+        "reorg_reverted_tick": null,
+        "finalized_tick": 120
+      },
+      "finalized_through_C_at_V": "no",
+      "finalized_through_C_at_W": "yes"
+    }
+  ]
+}

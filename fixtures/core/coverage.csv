@@ -1,0 +1,10 @@
+case_id,complete_through_C_at_V,complete_through_C_at_W
+SEC-01A,yes,yes
+SEC-01B,yes,yes
+SEC-02,yes,yes
+SEC-03,yes,yes
+SEC-04,yes,yes
+SEC-05,yes,yes
+SEC-06A,yes,yes
+SEC-06B,yes,yes
+SEC-06C,no,yes

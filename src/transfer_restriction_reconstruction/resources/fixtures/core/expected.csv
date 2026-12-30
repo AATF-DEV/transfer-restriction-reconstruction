@@ -1,0 +1,10 @@
+case_id,complete_through_C_at_V,complete_through_C_at_W,true_C,true_V,balance_only_V,current_capacity_V,replay_C_at_V,replay_C_at_W
+SEC-01A,yes,yes,0,70,100,70,0,0
+SEC-01B,yes,yes,70,70,100,70,70,70
+SEC-02,yes,yes,0,0,100,0,0,0
+SEC-03,yes,yes,0,100,100,100,0,0
+SEC-04,yes,yes,75,75,100,75,75,75
+SEC-05,yes,yes,0,100,100,100,0,0
+SEC-06A,yes,yes,0,0,100,0,0,0
+SEC-06B,yes,yes,100,0,100,0,100,100
+SEC-06C,no,yes,0,0,100,0,UNKNOWN,0
